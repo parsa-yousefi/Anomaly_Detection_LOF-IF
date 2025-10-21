@@ -1,0 +1,6 @@
+data/
+.venv/
+.ipynb_checkpoints/  # Optional: ignore the entire folder if needed
+__pycache__/
+*.csv
+*.xlsx

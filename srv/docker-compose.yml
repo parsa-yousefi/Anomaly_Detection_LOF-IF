@@ -1,0 +1,11 @@
+services:
+  router:
+    build:
+      context: ..
+      dockerfile: src/Dockerfile
+    image: fl:1.0
+    container_name: flactuation-router
+    volumes:
+      - ./config/config.ini:/app/config/config.ini:ro
+      # - ./logs:/app/logs
+    restart: unless-stopped

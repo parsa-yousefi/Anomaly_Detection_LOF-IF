@@ -11,9 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl librdkafka1 \
  && rm -rf /var/lib/apt/lists/*
 
-COPY ./requirements.txt ./requirements.txt
+COPY ./src/requirements.txt ./requirements.txt
 RUN python -m pip install --upgrade pip setuptools wheel \
  && pip install --no-cache-dir -r requirements.txt
 
 COPY . ./app
-CMD ["python", "./app/flactuation_detect.py"]
+CMD ["python", "flactuation_detect.py"]

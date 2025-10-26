@@ -1,12 +1,4 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# AD
-Unsupervised Streaming Anomaly Detection
-=======
-# CEM Streaming Anomaly Detection (Redpanda + Quix Streams)
-=======
 # CEM Streaming Anomaly Detection (Redpanda + Quix Streams + PostgreSQL)
->>>>>>> 1ca08d0 (add PostgreSQL sink for pipeline metrics and predictions)
 
 An end-to-end streaming pipeline to detect **fluctuations/anomalies** in network session metrics using **Redpanda (Kafka API)** and **Quix Streams** with **IsolationForest + LOF**.  
 The router reads records from `raw_data`, builds throughput features (UL/DL kbps), batches by **count** and **time**, runs anomaly detection, and routes each record to `normal` or `anomaly`.  
@@ -40,10 +32,7 @@ CEM/
 ├─ data/
 │  └─ ipdr.csv
 ├─ src/
-│  ├─ db.py                       # PG connection, DDL, batch-metrics insert
-│  ├─ producer.py                 # CSV → raw_data
-│  ├─ flactuation_detect.py       # Router: features + IF/LOF + route + batch metrics
-│  └─ consumer.py                 # DB sink: insert records into predictions
+│  └─ flactuation_detect.py       # Router: features + IF/LOF + route + batch metrics
 └─ srv/
    └─ docker-compose.yml             # Redpanda + PostgreSQL + Adminer
 ```
@@ -290,13 +279,10 @@ producer (raw_data CSV)  --->  router (features + IF/LOF)
 
 ## 🙌 Acknowledgements
 
-<<<<<<< HEAD
 - [Redpanda](https://redpanda.com/) – Kafka‑API compatible streaming platform  
 - [Quix Streams](https://github.com/quixio/quix-streams) – Python streaming client  
 - [scikit‑learn](https://scikit-learn.org/) – ML algorithms (IF, LOF)
->>>>>>> 03c4f1f (Add ReadMe File)
 =======
 - [Redpanda](https://redpanda.com/) — Kafka-API compatible streaming platform  
 - [Quix Streams](https://github.com/quixio/quix-streams) — Python streaming client  
 - [scikit-learn](https://scikit-learn.org/) — IF & LOF models
->>>>>>> 1ca08d0 (add PostgreSQL sink for pipeline metrics and predictions)

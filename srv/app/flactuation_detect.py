@@ -9,6 +9,10 @@ from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.feature_extraction import FeatureHasher
 import time
+from logging_setup import setup_logger
+from loguru import logger
+
+
 
 # ---------------- Common: rate builder ----------------
 from configparser import ConfigParser
@@ -236,6 +240,17 @@ class RouterApp:
         self.cfg.read(cfg_path)
         self.detector = DetectorVectorIFLOF(self.cfg)
 
+
+        dbg = self.cfg["debug"] if "debug" in self.cfg else {}
+        setup_logger(
+            app_name="router",
+            level=(dbg.get("log_level", "INFO") if dbg else "INFO"),
+            logs_dir=(dbg.get("log_dir", "/app/logs") if dbg else "/app/logs"),
+            json_mode=(dbg.getboolean("log_json", fallback=False) if dbg else False),
+        )
+        logger.info("Router starting with cfg {}", cfg_path)
+
+        
         k = self.cfg["kafka"]
         self.BOOT = k.get("bootstrap", "redpanda:9092")
         self.RAW  = k.get("in_topic",  "raw_data")
@@ -276,14 +291,14 @@ class RouterApp:
             return self.detector.detect(df_raw)
 
         else:
-            print(f"⚠️ unknown mode={self.MODE}; fallback to per_combo_duration")
+            logger.warning(f"⚠️ unknown mode={self.MODE}; fallback to per_combo_duration")
             df0 = normalize_keys(df_raw, self.cfg)
             df1 = build_rates(df0, self.cfg)
             if df1.empty: return df1
             return detect_per_combo_simple(df1, contamination=self.CONT, random_state=self.RAND, min_rows=self.MINR)
 
     def run(self):
-        print(f"🚀 Router(mode={self.MODE}) in={self.RAW} out=({self.OUTN},{self.OUTA}) bootstrap={self.BOOT}")
+        logger.info(f"🚀 Router(mode={self.MODE}) in={self.RAW} out=({self.OUTN},{self.OUTA}) bootstrap={self.BOOT}")
         buffer, last_flush = [], time.monotonic()
 
         try:
@@ -319,7 +334,7 @@ class RouterApp:
                     print(f"✅ batch published: anomaly={bad} normal={good} rows={len(res)}")
 
         except KeyboardInterrupt:
-            print("👋 stopping router...")
+            logger.info("👋 stopping router...")
         finally:
             try: self.consumer.close()
             except: pass

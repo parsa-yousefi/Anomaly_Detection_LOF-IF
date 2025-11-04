@@ -124,28 +124,52 @@ log_dir = /app/logs
 ```
 
 **Key points**
+
 -	bootstrap:
-  -	Use redpanda:9092 from containers on the same compose network.
-  -	Use localhost:19092 from host tools (CLI, local Python).
+    -	Use redpanda:9092 from containers on the same compose network.
+    -	Use localhost:19092 from host tools (CLI, local Python).
 -	mode:
-  -	per_combo_duration: runs IF+LOF inside each (srcintf,dstintf,service) group using numeric features.
-  -	vector: adds configurable categorical encodings (one-hot or hashing) to numeric features, then IF+LOF.
+    -	per_combo_duration: runs IF+LOF inside each (srcintf,dstintf,service) group using numeric features.
+    -	vector: adds configurable categorical encodings (one-hot or hashing) to numeric features, then IF+LOF.
 -	contamination:
-  -	Expected anomaly fraction. Lower values (e.g., 0.005) make the detector stricter.
+    -	Expected anomaly fraction. Lower values (e.g., 0.005) make the detector stricter.
 
 ---
 
-## 📦 Python Setup
+## Dockerfile
 
-```bash
-python -m venv .venv
-# Windows
-. .venv/Scripts/activate
-# Linux/Mac
-# source .venv/bin/activate
+`src/Dockerfile`
 
-pip install --upgrade pip
-pip install quixstreams pandas numpy scikit-learn psycopg2-binary
+```dockerfile
+# --- Router image for Redpanda + Quix Streams ---
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DEBIAN_FRONTEND=noninteractive
+
+WORKDIR /app
+
+# Runtime deps for confluent_kafka / quixstreams
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    librdkafka1 ca-certificates curl && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install Python deps (layer cache friendly)
+COPY ./src/requirements.txt /app/requirements.txt
+RUN python -m pip install --upgrade pip setuptools wheel \
+ && pip install --no-cache-dir -r /app/requirements.txt
+
+# App code + config
+COPY ./src /app/src
+COPY ./src/config /app/config
+
+# Make local modules importable (e.g., logging_setup)
+ENV PYTHONPATH=/app/src
+
+# Default entrypoint (router-only version)
+CMD ["python", "/app/src/flactuation_detect.py"]
 ```
 
 ---
@@ -163,30 +187,30 @@ docker-compose up -d --build
 
 ## 🧠 Detection Logic
 
-	-	Feature engineering
-	-	Use duration directly (seconds). Invalid/≤0 durations are dropped.
-	-	Compute throughputs (kept as in your code convention):
-	-	ul_kbps = sent_mega_byte / duration
-	-	dl_kbps = rcvd_mega_byte / duration
-	-	Keep rows only if sentpkt & rcvdpkt are present/numeric.
-	-	Models
-	-	IsolationForest always runs.
-	-	LOF runs when feasible (batch size ≥ guard, neighbors < n).
+-	Feature engineering
+-	Use duration directly (seconds). Invalid/≤0 durations are dropped.
+-	Compute throughputs (kept as in your code convention):
+-	ul_kbps = sent_mega_byte / duration
+-	dl_kbps = rcvd_mega_byte / duration
+-	Keep rows only if sentpkt & rcvdpkt are present/numeric.
+-	Models
+-	IsolationForest always runs.
+-	LOF runs when feasible (batch size ≥ guard, neighbors < n).
 Neighbor count is auto-selected safely.
-	-	Labeling & routing
-	-	Anomaly iff both IF and LOF vote outlier → publish to anomaly.
-	-	Otherwise publish to normal.
+-	Labeling & routing
+-	Anomaly iff both IF and LOF vote outlier → publish to anomaly.
+-	Otherwise publish to normal.
 
 
 ---
 
 ## 🧪 Making the Detector Stricter
 
-	-	Decrease contamination (e.g., from 0.05 → 0.01 or 0.005).
-	-	Ensure batches are not too small (raise batch if needed).
-	-	In vector mode:
-	  -	Prefer hashing for high-cardinality columns (e.g., service:hash:256) instead of wide one-hot.
-	  -	Limit one-hot with caps (e.g., srcintf:onehot:60).
+-	Decrease contamination (e.g., from 0.05 → 0.01 or 0.005).
+-	Ensure batches are not too small (raise batch if needed).
+-	In vector mode:
+      -	Prefer hashing for high-cardinality columns (e.g., service:hash:256) instead of wide one-hot.
+      -	Limit one-hot with caps (e.g., srcintf:onehot:60).
 
 
 ---
@@ -200,11 +224,11 @@ docker exec -it <redpanda-container> rpk topic list --brokers=redpanda:9092
 docker exec -it <redpanda-container> rpk topic consume raw_data -n 3 --brokers=redpanda:9092
 docker exec -it <redpanda-container> rpk group list --brokers=redpanda:9092
   ```
-- Common issues:
-  -	**Topic not found / controller timeout**: ensure Redpanda is healthy; use correct bootstrap.
-	-	**_TRANSPORT / brokers down: wrong bootstrap or DNS** : from containers use redpanda:9092.
-	-	**No output: router flushes when buffer >= batch** : raise input rate or lower batch.
-	-	**Rows dropped: verify duration > 0, sentpkt, rcvdpkt numeric** : fix [schema] names.
+**Common issues**:
+-	**Topic not found / controller timeout**: ensure Redpanda is healthy; use correct bootstrap.
+-	**_TRANSPORT / brokers down: wrong bootstrap or DNS** : from containers use redpanda:9092.
+-	**No output: router flushes when buffer >= batch** : raise input rate or lower batch.
+-	**Rows dropped: verify duration > 0, sentpkt, rcvdpkt numeric** : fix [schema] names.
 
 ---
 
@@ -213,6 +237,4 @@ docker exec -it <redpanda-container> rpk group list --brokers=redpanda:9092
 - [Redpanda](https://redpanda.com/) – Kafka‑API compatible streaming platform  
 - [Quix Streams](https://github.com/quixio/quix-streams) – Python streaming client  
 - [scikit‑learn](https://scikit-learn.org/) – ML algorithms (IF, LOF)
-- [Redpanda](https://redpanda.com/) — Kafka-API compatible streaming platform  
-- [Quix Streams](https://github.com/quixio/quix-streams) — Python streaming client  
-- [scikit-learn](https://scikit-learn.org/) — IF & LOF models
+

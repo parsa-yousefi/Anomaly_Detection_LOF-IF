@@ -1,0 +1,8 @@
+2025-11-04 14:14:37.757 | INFO     | Router starting with cfg config/config.ini
+2025-11-04 14:14:37.767 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-04 14:15:13.956 | INFO     | Router starting with cfg config/config.ini
+2025-11-04 14:15:13.966 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-04 14:58:07.862 | INFO     | Router starting with cfg config/config.ini
+2025-11-04 14:58:07.874 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-04 15:00:16.637 | INFO     | Router starting with cfg config/config.ini
+2025-11-04 15:00:16.647 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092

@@ -466,7 +466,7 @@ class RouterApp:
         setup_logger(
             app_name="router",
             level=(dbg.get("log_level", "INFO") if dbg else "INFO"),
-            logs_dir=(dbg.get("log_dir", "/app/logs") if dbg else "/app/logs"),
+            logs_dir=(dbg.get("log_dir", "/logs") if dbg else "/logs"),
             json_mode=(dbg.getboolean("log_json", fallback=False) if dbg else False),
         )
         logger.info("Router starting with cfg {}", cfg_path)
@@ -586,7 +586,7 @@ class RouterApp:
                     good = int((~res["final_consensus"]).sum())
                     bad  = int(res["final_consensus"].sum())
                     # You can switch this print to logger.success if desired:
-                    print(f"✅ batch published: anomaly={bad} normal={good} rows={len(res)}")
+                    logger.success(f"✅ batch published: anomaly={bad} normal={good} rows={len(res)}")
 
         except KeyboardInterrupt:
             logger.info("👋 stopping router...")

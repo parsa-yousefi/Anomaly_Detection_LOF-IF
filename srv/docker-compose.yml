@@ -9,6 +9,6 @@ services:
       - ./config/config.ini:/app/config/config.ini:ro
       - ./app/flactuation_detect.py:/app/flactuation_detect.py
       - ./app/logging_setup.py:/app/logging_setup.py
-      - ./app/logs:/app/logs
+      - ./logs:/logs
       # - ./logs:/app/logs
     restart: unless-stopped

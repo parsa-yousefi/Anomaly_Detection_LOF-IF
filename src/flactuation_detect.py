@@ -51,7 +51,7 @@ log_dir   = /app/logs
 
 Notes
 -----
-- The 'ul_kbps' / 'dl_kbps' naming is preserved to match downstream code, although the current
+- The 'ul_mbps' / 'dl_mbps' naming is preserved to match downstream code, although the current
   formula is "numerator / duration" with no extra unit conversion (same as your original logic).
 - The final dropna in `build_rates` requires packet columns (sentpkt, rcvdpkt). If your payloads
   lack them (or they are non-numeric), rows will be dropped.
@@ -83,7 +83,7 @@ def build_rates(df: pd.DataFrame, cfg: ConfigParser) -> pd.DataFrame:
 
     Expected schema keys (from [schema]):
     - duration_col: numeric duration (already the correct unit for your use-case)
-    - bytes_up_col: numeric uploaded amount (numerator) used as 'ul_kbps' denominator-free
+    - bytes_up_col: numeric uploaded amount (numerator) used as 'ul_mbps' denominator-free
     - bytes_dn_col: numeric downloaded amount (numerator)
     - sentpkt, rcvdpkt: packet counters (required by final dropna)
     - ts_start_col / ts_end_col are present but timestamp-based duration is intentionally disabled here.
@@ -93,13 +93,13 @@ def build_rates(df: pd.DataFrame, cfg: ConfigParser) -> pd.DataFrame:
     pd.DataFrame
         Input copy with added columns:
         - duration : float (NaN for non-positive/invalid)
-        - ul_kbps  : float (UP / duration)
-        - dl_kbps  : float (DN / duration)
-      Rows with NaN in ["duration","ul_kbps","dl_kbps","sentpkt","rcvdpkt"] are dropped.
+        - ul_mbps  : float (UP / duration)
+        - dl_mbps  : float (DN / duration)
+      Rows with NaN in ["duration","ul_mbps","dl_mbps","sentpkt","rcvdpkt"] are dropped.
 
     Notes
     -----
-    - Naming 'ul_kbps'/'dl_kbps' is kept for compatibility with existing downstream steps.
+    - Naming 'ul_mbps'/'dl_mbps' is kept for compatibility with existing downstream steps.
     - No unit conversions are performed to replicate the original behavior exactly.
     """
     s = cfg["schema"]
@@ -133,11 +133,11 @@ def build_rates(df: pd.DataFrame, cfg: ConfigParser) -> pd.DataFrame:
     out.loc[out["duration"] <= 0, "duration"] = np.nan
 
     # Keep legacy naming; values are just numerator/duration per your current logic.
-    out["ul_kbps"] = (out[UP]) / out["duration"]
-    out["dl_kbps"] = (out[DN]) / out["duration"]
+    out["ul_mbps"] = (out[UP]) / out["duration"]
+    out["dl_mbps"] = (out[DN]) / out["duration"]
 
     # Require packet counters as well (matches your original dropna).
-    return out.dropna(subset=["duration", "ul_kbps", "dl_kbps", "sentpkt", "rcvdpkt"])
+    return out.dropna(subset=["duration", "ul_mbps", "dl_mbps", "sentpkt", "rcvdpkt"])
 
 
 # ----------------- Common : Normalize Service Columns ---------------------
@@ -204,7 +204,7 @@ def detect_per_combo_simple(df: pd.DataFrame,
     --------
     - Group by (srcintf, dstintf, service).
     - For groups with at least `min_rows`, build a numeric feature matrix:
-      ['duration','ul_kbps','dl_kbps','sentpkt','rcvdpkt'] and run:
+      ['duration','ul_mbps','dl_mbps','sentpkt','rcvdpkt'] and run:
         * IsolationForest(contamination, random_state)
         * LocalOutlierFactor(contamination, adaptive n_neighbors)
       Mark anomaly only if BOTH models vote -1.
@@ -231,7 +231,7 @@ def detect_per_combo_simple(df: pd.DataFrame,
             continue
 
         # Numeric-only features as float matrix.
-        X = df_combo[["duration", "ul_kbps", "dl_kbps", "sentpkt", "rcvdpkt"]].astype(float).values
+        X = df_combo[["duration", "ul_mbps", "dl_mbps", "sentpkt", "rcvdpkt"]].astype(float).values
 
         # IsolationForest captures global structure
         iso = IsolationForest(contamination=contamination, random_state=random_state)
@@ -320,7 +320,7 @@ def build_feature_matrix(df_feat: pd.DataFrame, cfg: ConfigParser) -> np.ndarray
     Numeric block
     -------------
     Base numeric columns:
-        ["duration", "ul_kbps", "dl_kbps", "sentpkt", "rcvdpkt"]
+        ["duration", "ul_mbps", "dl_mbps", "sentpkt", "rcvdpkt"]
     Optionally extend with [schema].numeric_extra (comma-separated list).
 
     Categorical block
@@ -333,7 +333,7 @@ def build_feature_matrix(df_feat: pd.DataFrame, cfg: ConfigParser) -> np.ndarray
     np.ndarray
         2D array (n_samples, n_features)
     """
-    base_num = ["duration", "ul_kbps", "dl_kbps", "sentpkt", "rcvdpkt"]
+    base_num = ["duration", "ul_mbps", "dl_mbps", "sentpkt", "rcvdpkt"]
     extra_num = [c.strip() for c in cfg["schema"].get("numeric_extra", fallback="").split(",") if c.strip()]
     use_num = base_num + extra_num
 
@@ -377,7 +377,7 @@ class DetectorVectorIFLOF(BaseDetector):
     """
     Vector-mode detector pipeline:
       1) Normalize key columns (srcintf/dstintf/service).
-      2) Build rate features (duration, ul_kbps, dl_kbps, packets).
+      2) Build rate features (duration, ul_mbps, dl_mbps, packets).
       3) Build feature matrix (numeric + optional categorical).
       4) Run IF + LOF and flag anomalies when both vote -1.
     """
@@ -405,7 +405,7 @@ class DetectorVectorIFLOF(BaseDetector):
         UP   = s.get("bytes_up_col","sent_mega_byte")
         DN   = s.get("bytes_dn_col","rcvd_mega_byte")
 
-        CONT  = r.getfloat("contamination", 0.01)
+        CONT  = r.getfloat("contamination", 0.005)
         RAND  = r.getint("random_state", 42)
         MINN  = r.getint("min_for_model", 3)
 
@@ -482,7 +482,7 @@ class RouterApp:
         self.MODE  = r.get("mode", "per_combo_duration").strip().lower()
         self.BATCH = r.getint("batch", 50)
         self.IDLE  = r.getfloat("idle_flush_sec", 2.0)  # kept for compatibility
-        self.CONT  = r.getfloat("contamination", 0.01)
+        self.CONT  = r.getfloat("contamination", 0.005)
         self.RAND  = r.getint("random_state", 42)
         self.MINR  = r.getint("min_rows_per_combo", 5)
 

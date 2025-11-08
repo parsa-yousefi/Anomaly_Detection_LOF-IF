@@ -1,2 +1,541 @@
 2025-11-04 15:06:36.006 | INFO     | Router starting with cfg config/config.ini
 2025-11-04 15:06:36.016 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-05 06:59:08.033 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 06:59:08.044 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-05 06:59:08.777 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:08.846 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:08.887 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:08.928 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:08.967 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.011 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.051 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.091 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.131 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.171 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.211 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.251 | SUCCESS  | ✅ batch published: anomaly=2 normal=198 rows=200
+2025-11-05 06:59:09.292 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.333 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.373 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.413 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.453 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.494 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.533 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.577 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.616 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.657 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.698 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.737 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.777 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.818 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.858 | SUCCESS  | ✅ batch published: anomaly=2 normal=198 rows=200
+2025-11-05 06:59:09.898 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.939 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:09.981 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.023 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.065 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.106 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.149 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.190 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.231 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.271 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.312 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.352 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.393 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.434 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.476 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.515 | SUCCESS  | ✅ batch published: anomaly=0 normal=199 rows=199
+2025-11-05 06:59:10.555 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.595 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.636 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.676 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.717 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.756 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 06:59:10.797 | SUCCESS  | ✅ batch published: anomaly=1 normal=199 rows=200
+2025-11-05 08:38:47.172 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:39:18.234 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:39:49.241 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:40:20.245 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:40:51.243 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:41:22.266 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:41:53.274 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:42:24.284 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:42:55.300 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:43:26.285 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:43:57.285 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:44:28.281 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:44:59.333 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:45:30.327 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:46:01.328 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:46:32.339 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:47:03.363 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:47:34.380 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:48:05.390 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:48:36.431 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:49:07.444 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:49:38.465 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:50:09.672 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:50:40.666 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:51:11.688 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:51:42.705 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:52:13.724 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:52:44.747 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:53:15.756 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:53:46.762 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:54:17.767 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:54:48.794 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:55:19.831 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:55:50.852 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:56:21.848 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:56:52.850 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:57:23.827 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:57:54.809 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:58:25.804 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:58:56.776 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:59:27.755 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 08:59:58.751 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:00:29.736 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:01:00.729 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:01:31.771 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:02:02.774 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:02:33.771 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:03:04.752 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:03:35.758 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:04:06.741 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:04:37.755 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:05:08.764 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:05:39.848 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:06:10.916 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:06:42.137 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:07:13.207 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:07:44.388 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:08:15.418 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:08:46.422 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:09:17.454 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:09:48.484 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:10:19.565 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:10:50.679 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:11:21.674 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:11:52.681 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:12:23.682 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:12:54.687 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:13:25.725 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:13:56.732 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:14:27.765 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:14:58.789 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:15:29.801 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:16:00.837 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:16:31.815 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:17:03.059 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:17:34.094 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:18:05.105 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:18:36.244 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:19:07.257 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:19:38.255 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:20:09.327 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:20:40.339 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:21:11.368 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:21:42.363 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:22:13.295 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:22:44.292 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:23:15.275 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:23:46.253 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:24:17.266 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:24:48.247 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:25:19.262 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:25:50.254 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:26:21.268 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:26:52.280 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:27:23.278 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:27:54.279 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:28:25.271 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:28:56.270 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:29:27.262 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:29:58.254 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:30:29.261 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:31:00.248 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:31:31.258 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:32:02.219 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:32:33.189 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:33:04.187 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:33:35.151 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:34:06.140 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:34:37.130 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:35:08.120 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:35:39.109 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:36:10.097 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:36:41.069 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:37:12.063 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:37:43.067 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:38:13.982 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:38:44.967 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:39:15.947 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:39:46.933 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:40:17.927 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:40:48.906 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:41:19.898 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:41:50.856 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:42:21.855 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:42:52.843 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:43:23.827 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:43:54.819 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:44:25.792 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:44:56.775 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:45:27.753 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:45:58.747 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:46:29.747 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:47:00.745 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:47:31.739 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:48:02.702 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:48:33.691 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:49:04.670 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:49:35.665 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:50:06.661 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:50:37.649 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:51:08.624 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:51:39.598 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:52:10.587 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:52:41.566 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:53:12.553 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:53:43.537 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:54:14.569 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:54:45.645 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:55:16.682 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:55:47.682 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:56:18.684 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:56:49.708 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:57:20.711 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:57:51.698 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:58:22.686 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:58:53.751 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:59:24.771 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 09:59:55.762 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:00:26.753 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:00:57.751 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:01:28.738 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:01:59.747 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:02:30.740 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:03:01.744 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:03:32.762 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:04:03.768 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:04:34.747 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:05:05.751 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:05:36.749 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:06:07.737 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:06:38.749 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:07:09.742 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:07:40.721 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:08:11.711 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:08:42.725 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:09:13.711 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:09:44.694 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:10:15.693 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:10:46.680 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:11:17.668 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:11:48.647 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:12:19.667 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:12:50.657 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:13:21.658 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:13:52.666 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:14:23.657 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:14:54.650 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:15:25.623 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:15:56.613 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:16:27.576 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:16:58.569 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:17:29.563 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:18:00.558 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:18:31.537 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:19:02.546 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:19:33.487 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:20:04.470 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:20:35.472 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:21:06.453 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:21:37.424 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:22:08.400 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:22:39.395 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:23:10.381 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:23:41.363 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:24:12.350 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:24:43.362 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:25:14.358 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:25:45.446 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:26:16.477 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:26:47.485 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:27:18.492 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:27:49.471 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:28:20.461 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:28:51.495 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:29:22.503 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:29:53.511 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:30:24.512 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:30:55.533 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:31:26.508 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:31:57.539 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:32:28.528 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:32:59.512 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:33:30.489 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:34:01.482 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:34:32.467 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:35:03.478 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:35:34.494 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:36:05.513 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:36:36.548 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:37:07.581 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:37:38.599 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:38:09.602 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:38:40.654 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:39:11.656 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:39:42.648 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:40:13.674 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:40:44.686 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:41:15.688 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:41:46.682 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:42:17.730 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:42:48.753 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:43:19.770 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:43:50.772 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:44:21.773 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:44:52.771 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:45:23.760 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:45:54.757 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:46:25.763 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:46:56.752 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:47:27.758 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:47:58.751 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:48:29.748 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:49:00.755 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:49:31.730 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:50:02.735 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:50:33.727 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:51:04.742 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:51:35.720 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:52:06.722 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:52:37.715 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:53:08.693 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:53:39.764 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:54:10.761 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:54:41.769 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:55:12.765 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:55:43.781 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:56:14.793 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:56:45.814 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:57:16.814 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:57:47.783 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:58:18.754 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:58:49.746 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:59:20.740 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 10:59:51.728 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:00:22.711 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:00:53.713 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:01:24.688 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:01:55.679 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:02:26.674 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:02:57.667 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:03:28.739 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:03:30.917 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-05 11:04:03.812 | INFO     | Router starting with cfg config/config.ini
+2025-11-05 11:04:03.823 | INFO     | 🚀 Router(mode=vector) in=raw_data out=(normal,anomaly) bootstrap=redpanda:9092
+2025-11-05 11:05:01.294 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.359 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.469 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.525 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.571 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.618 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.664 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.711 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.754 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.796 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.839 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.883 | SUCCESS  | ✅ batch published: anomaly=2 normal=198 rows=200
+2025-11-05 11:05:01.928 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:01.972 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.017 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.060 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.106 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.151 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.196 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.241 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.284 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.325 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.367 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.409 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.450 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.491 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.532 | SUCCESS  | ✅ batch published: anomaly=2 normal=198 rows=200
+2025-11-05 11:05:02.573 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.617 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.660 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.702 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.747 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.787 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.830 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.871 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.912 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.953 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:02.993 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.035 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.076 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.116 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.157 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.198 | SUCCESS  | ✅ batch published: anomaly=0 normal=199 rows=199
+2025-11-05 11:05:03.241 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.282 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.322 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.363 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.406 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.447 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.488 | SUCCESS  | ✅ batch published: anomaly=1 normal=199 rows=200
+2025-11-05 11:05:03.528 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.570 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.611 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.653 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.703 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.745 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.786 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:03.827 | SUCCESS  | ✅ batch published: anomaly=0 normal=200 rows=200
+2025-11-05 11:05:04.894 | SUCCESS  | ✅ batch published: anomaly=0 normal=108 rows=108
+2025-11-05 11:05:07.971 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:05:11.045 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:05:14.121 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:05:17.201 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:05:20.275 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:05:23.349 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:05:26.421 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:05:29.489 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:05:32.564 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:05:35.632 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:05:38.708 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:05:41.774 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:05:44.854 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:05:47.929 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:05:51.003 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:05:54.077 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:05:57.152 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:06:00.229 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:06:03.304 | SUCCESS  | ✅ batch published: anomaly=2 normal=57 rows=59
+2025-11-05 11:06:06.357 | SUCCESS  | ✅ batch published: anomaly=1 normal=55 rows=56
+2025-11-05 11:06:09.432 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:06:12.508 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:06:15.582 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:06:18.656 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:06:21.736 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:06:24.794 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:06:27.878 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:06:30.960 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:06:34.052 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:06:37.129 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:06:40.203 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:06:43.277 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:06:46.347 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:06:49.420 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:06:52.496 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:06:55.572 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:06:58.636 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:01.709 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:07:04.785 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:07.863 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:07:10.938 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:07:14.010 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:07:17.087 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:07:20.161 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:23.235 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:07:26.300 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:29.376 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:07:32.448 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:35.522 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:07:38.573 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:07:41.650 | SUCCESS  | ✅ batch published: anomaly=2 normal=54 rows=56
+2025-11-05 11:07:44.726 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:07:47.801 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:50.875 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:07:53.939 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:07:57.012 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:08:00.088 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:03.159 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:08:06.208 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:09.284 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:08:12.360 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:08:15.437 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:18.484 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:08:21.562 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:08:24.638 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:08:27.714 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:30.788 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:08:33.839 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:36.917 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:39.993 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:43.067 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:46.147 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:08:49.219 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:08:52.295 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:08:55.367 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:08:58.436 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:09:01.511 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:09:04.577 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:09:07.651 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:09:10.726 | SUCCESS  | ✅ batch published: anomaly=1 normal=58 rows=59
+2025-11-05 11:09:13.805 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:09:16.879 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:09:19.952 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:09:23.030 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:09:26.103 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:09:29.177 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:09:32.244 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:09:35.319 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:09:38.394 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:09:41.470 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:09:44.547 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:09:47.616 | SUCCESS  | ✅ batch published: anomaly=2 normal=54 rows=56
+2025-11-05 11:09:50.684 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:09:53.760 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:09:56.836 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:09:59.907 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:10:02.973 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:06.046 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:09.122 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:10:12.199 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:15.272 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:18.346 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:10:21.419 | SUCCESS  | ✅ batch published: anomaly=0 normal=59 rows=59
+2025-11-05 11:10:24.492 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:10:27.567 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:30.622 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:10:33.698 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:10:36.778 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:39.856 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:10:42.937 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:10:46.008 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:10:49.084 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:10:52.158 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:10:55.230 | SUCCESS  | ✅ batch published: anomaly=1 normal=57 rows=58
+2025-11-05 11:10:58.303 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:11:01.381 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:11:04.450 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:11:07.524 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:10.603 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:11:13.679 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:11:16.755 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:19.830 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:22.904 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:25.971 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:11:29.052 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:11:32.126 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:11:35.202 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:11:38.271 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:41.346 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:44.419 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:11:47.495 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:11:50.571 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:11:53.641 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:11:56.719 | SUCCESS  | ✅ batch published: anomaly=2 normal=54 rows=56
+2025-11-05 11:11:59.794 | SUCCESS  | ✅ batch published: anomaly=2 normal=55 rows=57
+2025-11-05 11:12:02.870 | SUCCESS  | ✅ batch published: anomaly=0 normal=57 rows=57
+2025-11-05 11:12:05.937 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:12:09.013 | SUCCESS  | ✅ batch published: anomaly=2 normal=56 rows=58
+2025-11-05 11:12:12.080 | SUCCESS  | ✅ batch published: anomaly=0 normal=56 rows=56
+2025-11-05 11:12:15.156 | SUCCESS  | ✅ batch published: anomaly=1 normal=56 rows=57
+2025-11-05 11:12:18.233 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:12:21.308 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:12:24.386 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58
+2025-11-05 11:12:27.459 | SUCCESS  | ✅ batch published: anomaly=0 normal=58 rows=58

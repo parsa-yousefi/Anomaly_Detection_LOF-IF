@@ -56,8 +56,10 @@ Notes
 - The final dropna in `build_rates` requires packet columns (sentpkt, rcvdpkt). If your payloads
   lack them (or they are non-numeric), rows will be dropped.
 """
-
-import json, os
+import json
+import os
+import uuid
+import time
 import numpy as np
 import pandas as pd
 from configparser import ConfigParser
@@ -66,7 +68,6 @@ from typing import List, Tuple, Optional
 from sklearn.ensemble import IsolationForest
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.feature_extraction import FeatureHasher
-import time
 from logging_setup import setup_logger
 from loguru import logger
 
@@ -440,6 +441,22 @@ class DetectorVectorIFLOF(BaseDetector):
         out["final_consensus"] = (out["iso_pred"] == -1) & (out["lof_pred"] == -1)
         return out
 
+class DetectorPerComboWrapper(BaseDetector):
+    def __init__(self, cfg: ConfigParser):
+        self.cfg = cfg
+
+    def detect(self, df_raw: pd.DataFrame) -> pd.DataFrame:
+        df0 = normalize_keys(df_raw, self.cfg)
+        df1 = build_rates(df0, self.cfg)
+        if df1.empty:
+            return pd.DataFrame()
+        r = self.cfg["router"]
+        cont = r.getfloat("contamination", 0.005)
+        rand = r.getint("random_state", 42)
+        min_rows = r.getint("min_rows_per_combo", 5)
+        return detect_per_combo_simple(df1, contamination=cont, random_state=rand, min_rows=min_rows)
+
+
 
 # ---------------- Router orchestrator ----------------
 class RouterApp:
@@ -459,7 +476,11 @@ class RouterApp:
         """
         self.cfg = ConfigParser()
         self.cfg.read(cfg_path)
-        self.detector = DetectorVectorIFLOF(self.cfg)
+
+
+        # detectors
+        self.detector_vector = DetectorVectorIFLOF(self.cfg)
+        self.detector_combo = DetectorPerComboWrapper(self.cfg)
 
         # Initialize structured logging (loguru)
         dbg = self.cfg["debug"] if "debug" in self.cfg else {}
@@ -485,7 +506,8 @@ class RouterApp:
         self.CONT  = r.getfloat("contamination", 0.005)
         self.RAND  = r.getint("random_state", 42)
         self.MINR  = r.getint("min_rows_per_combo", 5)
-
+        # require both detectors to agree before publishing anomaly
+        self.REQUIRE_BOTH = r.getboolean("require_both_detectors", fallback=True)
         # QuixStreams wiring
         self.app = Application(
             broker_address=self.BOOT,
@@ -572,26 +594,93 @@ class RouterApp:
 
                 # Flush strictly by batch size (matches prior behavior)
                 if (len(buffer) >= self.BATCH) and len(buffer) > 0:
-                    df_raw = pd.DataFrame(buffer); buffer.clear(); last_flush = now
-                    res = self._process_batch(df_raw)
-                    if res is None or res.empty:
+                    # ensure deterministic id to join detector outputs
+                    df_raw = pd.DataFrame(buffer)
+                    buffer.clear()
+                    last_flush = now
+
+                    # Ensure every row has msg_id (so we can merge detector outputs reliably)
+                    if "msg_id" not in df_raw.columns:
+                        df_raw["msg_id"] = [str(uuid.uuid4()) for _ in range(len(df_raw))]
+                    else:
+                        # fill missing msg_id values
+                        df_raw["msg_id"] = df_raw["msg_id"].fillna('').astype(str)
+                        missing = df_raw["msg_id"] == ""
+                        df_raw.loc[missing, "msg_id"] = [str(uuid.uuid4()) for _ in range(missing.sum())]
+
+                    # run both detectors on the same raw dataframe (they internally normalize/build rates)
+                    vec_res = self.detector_vector.detect(df_raw)
+                    combo_res = self.detector_combo.detect(df_raw)
+
+                    # If both detectors skipped, nothing to publish
+                    if (vec_res is None or vec_res.empty) and (combo_res is None or combo_res.empty):
                         continue
 
                     # Publish annotated records to their destination topic
-                    for rec in res.to_dict(orient="records"):
-                        out_t = self.out_anom if rec.get("final_consensus") else self.out_norm
-                        self.producer.produce(out_t.name, json.dumps(rec, default=str).encode("utf-8"))
-                    self.producer.flush()
+                    # Normalize results to include msg_id and prediction cols
+                    vec_df = pd.DataFrame()
+                    combo_df = pd.DataFrame()
+                    if vec_res is not None and not vec_res.empty:
+                        vec_df = vec_res[["msg_id", "iso_pred", "lof_pred"]].copy()
+                        vec_df.rename(columns={"iso_pred": "iso_pred_vec", "lof_pred": "lof_pred_vec"}, inplace=True)
+                    if combo_res is not None and not combo_res.empty:
+                        combo_df = combo_res[["msg_id", "iso_pred", "lof_pred"]].copy()
+                        combo_df.rename(columns={"iso_pred": "iso_pred_combo", "lof_pred": "lof_pred_combo"}, inplace=True)
 
-                    good = int((~res["final_consensus"]).sum())
-                    bad  = int(res["final_consensus"].sum())
-                    # You can switch this print to logger.success if desired:
-                    logger.success(f"✅ batch published: anomaly={bad} normal={good} rows={len(res)}")
+                    # merge back to original df_raw (left join to keep all input rows)
+                    merged = df_raw.merge(vec_df, on="msg_id", how="left").merge(combo_df, on="msg_id", how="left")
+
+                    # derive boolean anomaly flags (NaN -> False)
+                    merged["vec_anom"] = (merged.get("iso_pred_vec") == -1) & (merged.get("lof_pred_vec") == -1)
+                    merged["combo_anom"] = (merged.get("iso_pred_combo") == -1) & (merged.get("lof_pred_combo") == -1)
+
+                    if self.REQUIRE_BOTH:
+                        merged["final_consensus"] = merged["vec_anom"].fillna(False) & merged["combo_anom"].fillna(False)
+                    else:
+                        merged["final_consensus"] = merged["vec_anom"].fillna(False) | merged["combo_anom"].fillna(False)
+
+                    # publish annotated rows. keep message payload minimal if config asks (publish_fields)
+                    KEEP = [s.strip() for s in self.cfg["router"].get("publish_fields", "").split(",") if s.strip()]
+                    for rec in merged.to_dict(orient="records"):
+                        # prepare outgoing payload (whitelist if set)
+                        if KEEP:
+                            pub = {k: rec.get(k) for k in KEEP}
+                        else:
+                            pub = rec
+
+                        # ensure msg_id present (already ensured above)
+                        msg_id = str(pub.get("msg_id") or rec.get("msg_id") or str(uuid.uuid4()))
+                        pub["msg_id"] = msg_id
+
+                        is_anom = bool(rec.get("final_consensus"))
+                        out_t = self.out_anom if is_anom else self.out_norm
+
+                        # tiny change: set key and JSON content-type headers so Console renders JSON
+                        try:
+                            self.producer.produce(
+                                out_t.name,
+                                value=json.dumps(pub, default=str).encode("utf-8"),
+                                key=msg_id.encode("utf-8"),
+                                headers=[("content-type", "application/json; charset=utf-8")],
+                            )
+                        except Exception:
+                            # best-effort produce without headers if something goes wrong
+                            self.producer.produce(out_t.name, json.dumps(pub, default=str).encode("utf-8"))
+
+                    # flush once per batch
+                    try:
+                        self.producer.flush()
+                    except Exception:
+                        pass
+
+                    good = int((~merged["final_consensus"]).sum())
+                    bad = int(merged["final_consensus"].sum())
+                    logger.success(f"✅ batch published: anomaly={bad} normal={good} rows={len(merged)}")
 
         except KeyboardInterrupt:
             logger.info("👋 stopping router...")
+
         finally:
-            # Best-effort close to keep shutdown clean
             try:
                 self.consumer.close()
             except:

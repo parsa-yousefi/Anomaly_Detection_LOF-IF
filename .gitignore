@@ -5,3 +5,6 @@ __pycache__/
 *.csv
 *.xlsx
 .gitignore
+.DS_Store
+logs/
+*.log

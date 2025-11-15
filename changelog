@@ -1,0 +1,46 @@
+## First changelog update [unknown]
+
+Given the nature of the existing data, the presence of outliers was possible. Outliers, such as sending or receiving a large number of packets in a short time, sending or receiving very few packets over a long period, or illogical relationships between download and upload speeds and the number of sent and received packets, were identified using specific algorithms such as Local Outlier Factor (LOF) and Isolation Forest (IF).
+
+In the first stage, each algorithm was applied separately, and the columns that were important for the model included duration, sentbyte, and rcvdbyte.
+
+Later, when running the process in the client environment with a large data volume, outlier detection using these two algorithms was performed separately. Only data points flagged as outliers by both algorithms were considered actual outliers.
+
+Similarly, different models were tested on specific data to find the best output. After running both models, the number of important columns increased, and sentpkt and rcvdpkt were added.
+
+Since, in some services and interfaces, certain ranges of speed and volume are natural, additional columns needed to be included. However, because the new columns were non-numeric and the model could only use numeric columns, two approaches were employed:
+	1.	Vector approach: The columns srcintf, dstintf, and service were converted to numeric values using one-hot encoding, making them usable for the model.
+	2.	Segmentation approach: The data was split into smaller DataFrames based on the specified columns so that outliers could be detected relative to each service and interface. This reduced the impact of naturally high or low values in a specific service on the overall dataset.
+
+Finally, after implementing and testing all models and making the detection stricter by lowering the contamination parameter, it was decided that an outlier must be detected by both methods to be confirmed as a true outlier.
+
+The implementation was done in Python, using specialized libraries for this purpose. These libraries included:
+	•	quixstreams
+	•	scikit-learn
+	•	pandas
+	•	numpy
+	•	loguru
+
+Additionally, loguru was used to implement logging throughout the process.
+
+
+## Temporal pattern [1404/08/24]
+
+Since the anomalies in our data follow a time series, we need an outlier detection algorithm that supports temporal patterns.
+
+In our initial research, we considered using the TSOD library, but after further investigation, we encountered several limitations:
+	•	It is mainly designed for simple time series.
+	•	It is largely rule-based.
+	•	It does not support complex temporal patterns.
+
+When we faced these issues, we tried to compensate by performing dimensionality reduction. However, even after applying PCA, this approach was still insufficient for our needs for the following reasons:
+	•	Each PCA column is a linear combination of all original features:
+	•	Each component = linear combination of original columns with different weights
+	•	The values are not directly interpretable (e.g., a large value does not directly indicate which feature is abnormal)
+	•	TSOD is designed for rule-based detection, which requires changes or ranges to be direct and understandable
+	•	Even if PCA reduces the dimensionality, TSOD can only examine each PCA column separately.
+	•	It cannot capture relationships between components (e.g., if one component is high while another is low, forming a combined anomaly).
+	•	TSOD operates on gradients or differences, but in PCA components, complex multi-dimensional temporal patterns exist.
+	•	This means a real anomaly could result from a combination of multiple components, which TSOD cannot detect.
+
+After all the research, the best approach for this situation is to use PCA, followed by an LSTM-based algorithm for anomaly detection.

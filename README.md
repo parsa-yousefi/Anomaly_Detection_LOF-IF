@@ -237,4 +237,3 @@ docker exec -it <redpanda-container> rpk group list --brokers=redpanda:9092
 - [Redpanda](https://redpanda.com/) – Kafka‑API compatible streaming platform  
 - [Quix Streams](https://github.com/quixio/quix-streams) – Python streaming client  
 - [scikit‑learn](https://scikit-learn.org/) – ML algorithms (IF, LOF)
-

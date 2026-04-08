@@ -5,7 +5,7 @@ import json
 
 def setup_logger(app_name: str = "router",
                  level: str = "INFO",
-                 logs_dir: str = "../logs",
+                 logs_dir: str = "/logs",
                  json_mode: bool = False,
                  show_caller = False):
 
@@ -24,5 +24,5 @@ def setup_logger(app_name: str = "router",
 
     logger.add(sys.stdout, level=level, format=fmt, enqueue=True, backtrace=False, diagnose=False)
     logger.add(f"{logs_dir}/{app_name}.log",
-               rotation="10 MB", retention="7 days",
+               rotation="50 MB", retention="7 days",
                level=level, format=fmt, enqueue=True)

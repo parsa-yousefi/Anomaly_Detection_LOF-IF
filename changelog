@@ -43,4 +43,4 @@ When we faced these issues, we tried to compensate by performing dimensionality 
 	•	TSOD operates on gradients or differences, but in PCA components, complex multi-dimensional temporal patterns exist.
 	•	This means a real anomaly could result from a combination of multiple components, which TSOD cannot detect.
 
-After all the research, the best approach for this situation is to use PCA, followed by an LSTM-based algorithm for anomaly detection.
+After all the research, the best approach for this situation is to use PCA, followed by an LSTM-autoencoder algorithm for anomaly detection.

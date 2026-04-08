@@ -494,7 +494,7 @@ class RouterApp:
 
         # Kafka/Redpanda topics and router tuning
         k = self.cfg["kafka"]
-        self.BOOT = k.get("bootstrap", "redpanda:9092")
+        self.BOOT = k.get("bootstrap", "redpanda:19092")
         self.RAW  = k.get("in_topic",  "raw_data")
         self.OUTN = k.get("out_normal","normal")
         self.OUTA = k.get("out_anom",  "anomaly")
